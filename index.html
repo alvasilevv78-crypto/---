@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ще бъдеш ли моя валентинка? 💝</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #ffa8a8 100%);
+            overflow: hidden;
+        }
+
+```
+    /* Падащи сърца анимация */
+    .hearts {
+        position: fixed;
+        top: -10%;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+    }
+    
+    .heart-float {
+        position: absolute;
+        font-size: 30px;
+        animation: float 10s linear infinite;
+        opacity: 0.6;
+    }
+    
+    @keyframes float {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0;
+        }
+        10% {
+            opacity: 0.6;
+        }
+        90% {
+            opacity: 0.6;
+        }
+        100% {
+            transform: translateY(110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+    
+    .container {
+        text-align: center;
+        background: white;
+        padding: 50px 60px;
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        z-index: 10;
+        position: relative;
+        border: 3px solid #ff6b9d;
+    }
+    
+    h1 {
+        color: #d63447;
+        margin-bottom: 30px;
+        font-size: 36px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .emoji {
+        font-size: 80px;
+        margin-bottom: 20px;
+        animation: pulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+    
+    .buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 30px;
+    }
+    
+    button {
+        padding: 18px 40px;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 20px;
+        font-weight: bold;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .yes-button {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        font-size: 20px;
+    }
+    
+    .yes-button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+    }
+    
+    .no-button {
+        background: linear-gradient(135deg, #a8a8a8 0%, #7f7f7f 100%);
+        color: white;
+    }
+    
+    .no-button:hover {
+        background: linear-gradient(135deg, #909090 0%, #707070 100%);
+    }
+    
+    /* Стилове за страницата с празнуване */
+    .celebration-container {
+        display: none;
+        text-align: center;
+        background: white;
+        padding: 80px 100px;
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        animation: bounce 1s ease-in-out;
+        border: 4px solid #f5576c;
+        z-index: 10;
+    }
+    
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-30px) scale(1.05); }
+    }
+    
+    .celebration-container h1 {
+        color: #f5576c;
+        font-size: 56px;
+        margin-bottom: 20px;
+    }
+    
+    .celebration-container p {
+        color: #555;
+        font-size: 28px;
+        margin: 15px 0;
+    }
+    
+    .hearts-celebration {
+        font-size: 120px;
+        animation: heartbeat 1.5s ease-in-out infinite;
+        margin: 20px 0;
+    }
+    
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        25% { transform: scale(1.3); }
+    }
+    
+    .message {
+        font-size: 24px;
+        color: #666;
+        margin-top: 30px;
+        font-style: italic;
+    }
+    
+    .sparkle {
+        display: inline-block;
+        animation: sparkle 2s ease-in-out infinite;
+    }
+    
+    @keyframes sparkle {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(1.2); }
+    }
+    
+    /* Конфети */
+    .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background: #f0f;
+        position: absolute;
+        animation: confetti-fall 3s linear infinite;
+    }
+    
+    @keyframes confetti-fall {
+        to {
+            transform: translateY(100vh) rotate(360deg);
+        }
+    }
+    
+    .hidden {
+        display: none;
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Падащи сърца фон -->
+    <div class="hearts" id="hearts-container"></div>
+
+```
+<!-- Начална страница с въпроса -->
+<div class="container" id="question-container">
+    <div class="emoji">💝</div>
+    <h1>Ще бъдеш ли моя валентинка?</h1>
+    <div class="buttons">
+        <button class="yes-button" onclick="handleYesClick()">Да! ❤️</button>
+        <button class="no-button" onclick="handleNoClick()">Не</button>
+    </div>
+</div>
+
+<!-- Страница за празнуване (скрита първоначално) -->
+<div class="celebration-container" id="celebration-container">
+    <div class="hearts-celebration">💕</div>
+    <h1>Ура! <span class="sparkle">🎉</span></h1>
+    <p>Знаех, че ще кажеш "Да"!</p>
+    <p>Ще бъде най-хубавият Свети Валентин! <span class="sparkle">✨</span></p>
+    <div class="message">Не мога да се дочакам! 💝</div>
+</div>
+
+<script>
+    // Създаване на падащи сърца
+    const heartsContainer = document.getElementById('hearts-container');
+    const heartEmojis = ['💗', '💖', '💕', '💓', '💝', '❤️', '💘'];
+    
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart-float';
+        heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        heartsContainer.appendChild(heart);
+        
+        // Премахване след анимацията
+        setTimeout(() => {
+            heart.remove();
+        }, 15000);
+    }
+    
+    // Създаване на сърца на интервали
+    setInterval(createHeart, 300);
+    
+    const messages = [
+        "Не",
+        "Сигурна ли си? 🥺",
+        "Наистина ли? 💔",
+        "Помисли пак... 💭",
+        "Моля те? 🙏",
+        "Последен шанс! ⏰",
+        "Сигурно се шегуваш? 😢",
+        "Дай още един шанс! 💫",
+        "Не може да е не... 😭",
+        "Ще се разкаеш... 😔",
+        "Моооля! 🥹"
+    ];
+    
+    let messageIndex = 0;
+    
+    function handleNoClick() {
+        const noButton = document.querySelector('.no-button');
+        const yesButton = document.querySelector('.yes-button');
+        
+        noButton.textContent = messages[messageIndex];
+        messageIndex = (messageIndex + 1) % messages.length;
+        
+        const currentSize = parseFloat(window.getComputedStyle(yesButton).fontSize);
+        yesButton.style.fontSize = `${currentSize * 1.5}px`;
+    }
+    
+    function handleYesClick() {
+        // Скриване на въпроса
+        document.getElementById('question-container').classList.add('hidden');
+        
+        // Показване на празнуването
+        const celebrationContainer = document.getElementById('celebration-container');
+        celebrationContainer.style.display = 'block';
+        
+        // Промяна на фона
+        document.body.style.background = 'linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #c471f5 100%)';
+        
+        // Стартиране на конфети ефект
+        createConfetti();
+        
+        // Продължаване на конфети
+        setInterval(() => {
+            const confetti = document.createElement('div');
+            const colors = ['#ff6b9d', '#c06c84', '#f5576c', '#f093fb', '#ffa8a8', '#ff1493', '#ff69b4'];
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 3000);
+        }, 100);
+    }
+    
+    // Функция за създаване на конфети
+    function createConfetti() {
+        const colors = ['#ff6b9d', '#c06c84', '#f5576c', '#f093fb', '#ffa8a8', '#ff1493', '#ff69b4'];
+        
+        for (let i = 0; i < 50; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDelay = Math.random() * 3 + 's';
+            confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(confetti);
+        }
+    }
+</script>
+```
+
+</body>
+</html>
